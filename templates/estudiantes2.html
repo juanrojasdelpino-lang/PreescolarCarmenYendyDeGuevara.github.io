@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="">
+    <link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <title>Carmen Yendy De Guevara</title> 
+</head>
+<body>
+
+<nav class="navbar" style="background-color: #a9d7ff;" data-bs-theme="light">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="static/img/logo.png" alt="Bootstrap" width="40" height="54">
+      Administrar Estudiantes del Sistema
+    </a>
+
+    <a class="btn btn-primary" href="{{ url_for('principal') }}" role="button"><img src="static/img/home2.png" class="crear2" alt="Bootstrap" width="25" height="30">Home</a>
+    <a class="btn btn-primary" href="{{ url_for('login') }}" role="button"><img src="static/img/cerrar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Cerrar Sesión</a>
+  </div>
+</nav>
+
+<div class="jumbotron">
+  <a class="navbar-brand" href="#">
+    Menú
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <hr class="my-4">
+  <p></p>
+  <a class="btn btn-primary" href="{{ url_for('Planificacion2') }}" role="button"><img src="static/img/planificacion1.png" class="crear2" alt="Bootstrap" width="25" height="30">Planificación</a>
+  <a class="btn btn-primary" href="{{ url_for('Secciones2') }}" role="button"><img src="static/img/seccion1.png" class="crear2" alt="Bootstrap" width="25" height="30">Secciones</a>
+</div>
+
+<div class="jumbotron-2">
+  <a class="navbar-brand" href="#">
+    <img src="static/img/estudiante1.png" class="usuarios1" alt="Bootstrap" width="40" height="54">    
+    Listado de Estudiantes Registrados
+
+    <form method="POST" action="/buscar_estudiante">
+      <input type="text" name="query" id="exampleFormControlInput1" placeholder="Escribe tu búsqueda..." value="{{ query }}">
+    </form>
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <p></p>
+<a class="navbar-brand" href="#">
+
+  <a class="btn btn-primary" data-toggle="modal" data-target="#myModal"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Nuevo Estudiante</a>
+
+  <a href="/exportarExcel_estudiantes" class="btn btn-success"><img src="static/img/excel1.png" class="crear2" alt="Bootstrap" width="25" height="30" onclick="return confirm('Desea descargar el reporte Excel de los estudiantes?')">Exportar Excel</a>
+
+  {%with messages = get_flashed_messages()%}
+{%if messages%}
+{% for message in messages %}
+<div class="alert alert-success alert-dismissable" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    {{message}}
+</div>
+{%endfor%}
+{%endif%}
+{%endwith%}
+</a>
+</div>  
+</a>
+</div>
+
+
+<style>
+	body{
+		background: linear-gradient(90deg, grey, white);
+	}
+
+    .usuarios1 img{
+        margin: 10px 50px;        
+    }
+
+    .crear2{
+        margin: 0px 0px;         
+    }
+
+	.btn{       
+        position: center;
+		margin: 10px 0px;
+	}
+
+    .btn-primary-1{
+        margin: 10px 50px;
+        background: cyan;
+    }
+
+	.jumbotron{
+        width: 230px;
+        height: 650px;
+        background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+		margin: 10px 10px;
+	}
+
+	.jumbotron-2{
+        width: 1000px;
+        height: 650px;
+		background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+        margin: 10px 250px;
+	}
+
+    .navbar-brand button{
+        margin: 0px 80px;        
+    }
+
+	table{
+        position: absolute;
+        text-align: center;
+        margin: 250px 43px;
+	}
+
+.buscador input{
+    width: 100px;
+    height: 100px;
+    margin: 10px 30px;
+}
+
+.form-select{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #fff;
+    margin: 30px 0;
+}
+
+.form-group select{
+    height: 40px;
+    width: 100%;
+    outline: none;
+    border-radius: 5px;
+    border: 1px solid black; 
+    padding-left: 40px;
+    border-bottom-width: 2px;
+    transition: all 0.3s ease;
+    margin: 10px 0px;
+}
+</style>
+
+<div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-8">
+
+
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+   
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary" style="align-content: center;">Nuevo Estudiante</h5>    
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  
+
+                <div class="modal-body">
+                    
+                    <form action="/crear_estudiante" method="POST">
+                        <div class="form-group">
+                          <label>Nombre</label>
+                          <input type="text" name="nombre" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Nombre">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input type="text" name="apellido" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Apellido">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Representante</label>
+                            <input name="representante" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Representante">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contacto</label>
+                            <select name="tlf_repre" id="tlf" class="prefix-select" required>
+                             <option value="+58">🇻🇪 +58</option>
+                             <option value="+57">🇨🇴 +57</option>
+                             <option value="+507">🇵🇦 +507</option>
+                             <option value="+1">🇺🇸 +1</option>
+                             <option value="+34">🇪🇸 +34</option>
+                             <option value="+52">🇲🇽 +52</option>
+                             <option value="+54">🇦🇷 +54</option>
+                             <option value="+56">🇨🇱 +56</option>
+                           </select>
+                           <input type="tel" id="tlf" class="form-control" name="tlf_repre" placeholder="Ingrese Contacto: 412-123-4567" maxlength="12" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="docente">Docente Asignado</label>
+                            <select id="docente" name="docente" type="text">
+                                <option value="docentes">-- Seleccionar --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seccion">Grupo</label>
+                            <select id="seccion" name="seccion" type="text">
+                              <option value="admin" selected>Primero "A"</option>
+                              <option value="director" selected>Segundo "A"</option>
+                              <option value="docente" selected>Segundo "B"</option>
+                              <option value="representante" selected>Tercero "A"</option>
+                              <option value="representante" selected>Tercero "B"</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fecha Nacimiento</label>
+                            <input name="fecha_nac" type="date" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Fecha Nacimiento">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Edad</label>
+                            <input name="edad" type="number" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Edad">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sexo">Género</label>
+                            <select id="sexo" name="sexo" type="text">
+                                <option value="masculino" selected>Masculino</option>
+                                <option value="femenino" selected>Femenino</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mb-2"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Agregar Datos</button>
+                     
+                      </form>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+<table class="table table-hover table-striped table-dark">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellido</th>
+            <th scope="col">Representante</th>
+            <th scope="col">Contacto</th>
+            <th scope="col">Docente Asignado</th>
+            <th scope="col">Sección</th>
+            <th scope="col">Fecha Nacimiento</th>
+            <th scope="col">Edad</th>
+            <th scope="col">Género</th>
+            <th scope="col">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in estudiantes %}
+        <tr>
+        <td>{{row.0}}</td>
+        <td>{{row.1}}</td>
+        <td>{{row.2}}</td>
+        <td>{{row.3}}</td>
+        <td>{{row.4}}</td>
+        <td>{{row.5}}</td>
+        <td>{{row.6}}</td>
+        <td>{{row.7}}</td>
+        <td>{{row.8}}</td>
+        <td>{{row.9}}</td>  
+        <td>
+            <a href="/editar_estudiante/{{row.0}}" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modaledit{{row.0}}"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar</a>
+            <a href="/eliminar_estudiante/{{ row.0 }}" onclick="return confirm('Seguro que desea eliminar los datos?')" class="btn btn-danger btn-sm"><img src="static/img/eliminar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Eliminar</a>
+
+        </td>
+    </tr>
+
+        <div id="modaledit{{row.0}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+       
+                    <div class="modal-header">
+                        <h5 class="modal-title text-primary" style="align-content: center;">Editar Datos de Estudiantes</h5>    
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      
+    
+                    <div class="modal-body">
+                        
+                        <form action="{{ url_for('editar_estudiante')}}" method="POST">
+                            <input type="hidden" name="id" value="{{row.0}}">
+                        <div class="form-group">
+                          <label>Nombre</label>
+                          <input value="{{row.1}}" type="text" name="nombre" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Nombre">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input value="{{row.2}}" type="text" name="apellido" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Apellido">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Representante</label>
+                            <input value="{{row.3}}" name="representante" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Representante">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contacto</label>
+                            <input value="{{row.4}}" name="tlf_repre" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Contacto">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Docente Asignado</label>
+                            <input value="{{row.5}}" name="docente" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Docente">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sección</label>
+                            <input value="{{row.6}}" name="seccion" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Sección">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fecha Nacimiento</label>
+                            <input value="{{row.7}}" name="fecha_nac" type="date" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Fecha Nacimiento">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Edad</label>
+                            <input value="{{row.8}}" name="edad" type="number" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Edad">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sexo">Género</label>
+                            <select id="sexo" name="sexo" type="text">
+                                <option value="masculino" selected>Masculino</option>
+                                <option value="femenino" selected>Femenino</option>
+                            </select>
+                        </div>
+    
+                            <button type="submit" class="btn btn-success mb-2"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar Datos</button>
+                         
+                          </form>
+    
+    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+        {% endfor %}
+    </tbody>
+
+</table>
+            </div>
+            <div class="col-sm-2"></div>
+
+        </div>
+    </div>
+
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>   
+
+</body>
+</html>

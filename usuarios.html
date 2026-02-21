@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="">
+    <link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <title>Carmen Yendy De Guevara</title> 
+</head>
+<body>
+
+<nav class="navbar" style="background-color: #a9d7ff;" data-bs-theme="light">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="static/img/logo.png" alt="Bootstrap" width="40" height="54">
+      Administrar Usuarios del Sistema
+    </a>
+    <a class="btn btn-primary" href="Login.html" role="button"><img src="static/img/cerrar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Cerrar Sesion</a>
+  </div>
+</nav>
+
+<div class="jumbotron">
+  <a class="navbar-brand" href="#">
+    Menu
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <hr class="my-4">
+  <p></p>
+  <a class="btn btn-primary" href="estudiantes.html" role="button"><img src="static/img/estudiante1.png" class="crear2" alt="Bootstrap" width="25" height="30">Estudiantes</a>
+  <a class="btn btn-primary" href="representantes.html" role="button"><img src="static/img/repre5.png" class="crear2" alt="Bootstrap" width="25" height="30">Representantes</a>
+  <a class="btn btn-primary" href="docentes.html" role="button"><img src="static/img/docente2.png" class="crear2" alt="Bootstrap" width="25" height="30">Docentes</a>
+  <a class="btn btn-primary" href="secciones.html" role="button"><img src="static/img/seccion1.png" class="crear2" alt="Bootstrap" width="25" height="30">Secciones</a>
+  <a class="btn btn-primary" href="contenidos.html" role="button"><img src="static/img/planificacion1.png" class="crear2" alt="Bootstrap" width="25" height="30">Planificacion</a>
+  <a class="btn btn-primary" href="actividades.html" role="button"><img src="static/img/pelota1.png" class="crear2" alt="Bootstrap" width="25" height="30">Actividades</a>
+</div>
+
+<div class="jumbotron-2">
+  <a class="navbar-brand" href="#">
+    <img src="static/img/usuarios1.png" class="usuarios1" alt="Bootstrap" width="40" height="54">    
+    Listado de Usuarios Registrados
+
+    <form method="POST" action="/buscar_usuario">
+        <input type="text" name="query" id="exampleFormControlInput1" placeholder="Escribe tu búsqueda..." value="{{ query }}">
+    </form>
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <p></p>
+<a class="navbar-brand" href="#">
+
+  <a class="btn btn-primary" data-toggle="modal" data-target="#myModal"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Crear Cuenta</a>
+
+  <a href="/exportarExcel_usuarios" class="btn btn-success"><img src="static/img/excel1.png" class="crear2" alt="Bootstrap" width="25" height="30" onclick="return confirm('Desea descargar el reporte Excel de los usuarios?')">Exportar Excel</a>
+</a>
+</div>
+
+
+<style>
+	body{
+		background: linear-gradient(90deg, grey, white);
+	}
+
+  .input-wrapper { width: 350%; }
+
+    .usuarios1 img{
+        margin: 10px 50px;        
+    }
+
+    .crear2{
+        margin: 0px 0px;         
+    }
+
+    a{
+      position: center;
+      margin: 0px 0px;
+
+    }
+
+  .navbar .btn-primary{
+    position: relative;
+    margin: 0px 20px;
+  }
+
+	.btn{       
+    position: center;
+		margin: 10px 0px;
+	}
+
+  button{
+    position: center;
+  }
+
+    .btn-primary-1{
+        margin: 10px 50px;
+        background: cyan;
+    }
+
+	.jumbotron{
+		width: 230px;
+    height: 650px;
+    background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+		margin: 10px 10px;
+	}
+
+	.jumbotron-2{
+		width: 1000px;
+    height: 650px;
+		background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+		margin: 10px 250px;
+	}
+
+    .navbar-brand button{
+        margin: 0px 80px;        
+    }
+
+	table{
+    position: absolute;
+    text-align: center;
+    margin: 255px 110px;
+	}
+
+.form-select{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #fff;
+    margin: 30px 0;
+}
+
+.form-group select{
+    height: 40px;
+    width: 100%;
+    outline: none;
+    border-radius: 5px;
+    border: 1px solid black; 
+    padding-left: 40px;
+    border-bottom-width: 2px;
+    transition: all 0.3s ease;
+}
+</style>
+
+<div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-8">
+
+
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+   
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary" style="align-content: center;">Crear Cuenta de Usuario</h5>    
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  
+
+                <div class="modal-body">
+                    <form action="/crear_usuario" method="POST">
+                        <div class="form-group">
+                          <label>Nombre de Usuario:</label>
+                          <input type="text" name="username" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Usuario" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Clave de Acceso:</label>
+                            <input type="text" name="password" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Clave" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rol">Rol de Usuario:</label>
+                            <select id="rol" name="rol" type="text" required>
+                              <option value="admin" selected>Admin</option>
+                              <option value="director" selected>Director</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mb-2"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Agregar Datos</button>
+                     
+                      </form>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+<table border="1" class="table table-hover table-striped table-dark">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Usuario</th>
+            <th scope="col">Clave</th>
+            <th scope="col">Rol</th>
+            <th scope="col">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>1</td>
+        <td>admin123</td>
+        <td>123456</td>
+        <td>admin</td>
+        <td>
+            <a href="/editar_usuario/{{row.0}}" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modaledit{{row.0}}"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar</a>
+            <a href="/eliminar_usuario/{{ row.0 }}" onclick="return confirm('Seguro que desea eliminar los datos?')" class="btn btn-danger btn-sm"><img src="static/img/eliminar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Eliminar</a>
+
+        </td>
+    </tr>
+
+        <div id="modaledit{{row.0}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+       
+                    <div class="modal-header">
+                        <h5 class="modal-title text-primary" style="align-content: center;">Editar Datos del Usuario</h5>    
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      
+    
+                    <div class="modal-body">
+                        
+                        <form action="{{ url_for('editar_usuario')}}" method="POST">
+                            <input type="hidden" name="id_usuario" value="1">
+                            <div class="form-group">
+                              <label>Nombre de Usuario:</label>
+                              <input value="admin123" type="text" name="username" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Usuario">
+                            </div>
+    
+                            <div class="form-group">
+                                <label>Clave de Acceso:</label>
+                                <input value="123456" type="text" name="password" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Clave">
+                            </div>
+    
+                            <div class="form-group">
+                                <label for="rol">Rol de Usuario:</label>
+                                <select id="rol" name="rol" value="admin" type="text">
+                                  <option value="admin" selected>Admin</option>
+                                  <option value="director" selected>Director</option>
+                                </select>
+                            </div>
+    
+                            <button type="submit" class="btn btn-success mb-2"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar Datos</button>
+                         
+                          </form>
+    
+    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+    </tbody>
+
+</table>
+            </div>
+            <div class="col-sm-2"></div>
+
+        </div>
+    </div>
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script> 
+
+   
+</body>
+</html>

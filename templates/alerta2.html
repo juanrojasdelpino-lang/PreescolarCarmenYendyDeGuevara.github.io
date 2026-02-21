@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="static/CSS3/estilo_registro.css">
+    <link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">   
+    <title>Carmen Yendy De Guevara</title> 
+</head>
+<body>
+
+
+
+
+    <header>
+        <h2 class="logo"></h2>
+
+        <nav class="navegacion">
+            <a href="#"></a>
+            <a href="#"></a> 
+            <a href="#"></a>
+            <a href="#"></a>
+
+
+        </nav>
+    </header>
+
+        <style>
+.fondo img{
+  width: 100%;
+  width: 150px;
+  margin-left: 105px;
+  text-align: center;
+ } 
+.img_mini{
+  width: 100px !important;
+ }
+
+.img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+    </style>
+
+    <div class="fondo">
+        <div class="contenedor-form login">
+
+            <h2>REGISTRO</h2>
+            <img src="static/img/logo.png" class="rounded img_mini" alt="Python">
+                {%with messages = get_flashed_messages()%}
+                {%if messages%}
+                {% for message in messages %}
+                <div class="alert alert-warning alert-dismissable" role="alert">
+                   <button type="button" class="close" data-dismiss="alert" aria-label="close">
+                     <span aria-hidden="true">&times;</span>
+                   </button>
+                   {{message}}
+                </div>
+                {%endfor%}
+                {%endif%}
+                {%endwith%} 
+                <form action="{{ url_for('acceso_registro')}}" method="POST">
+                <div class="contenedor-input">
+                    <i class="bi bi-person-fill"></i>
+                    <input type="text" name="username" placeholder="Ingrese su Usuario" required>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg>
+                    <label for="#">Nombre de Usuario:</label> 
+                </div>
+
+                <div class="contenedor-input">
+                    <input type="password" name="password" placeholder="Ingrese su Clave" required>
+                    <label for="#">Clave de Acceso:</label>  
+                </div>
+
+                <div class="contenedor-input">
+                    <label for="rol">Rol de Usuario:</label>
+                    <select id="rol" name="rol" required>
+                        <option value="admin" selected>Admin</option>
+                        <option value="director" selected>Director</option>
+                        <option value="docente" selected>Docente</option>
+                        <option value="representante" selected>Representante</option>
+                    </select>
+                </div>
+
+                <div class="recordar">
+                    <a href="{{ url_for('principal') }}">Desea regresar al inicio?</a> 
+                </div>
+
+                <button type="submit" class="btn">Registrarse</button>
+
+                <div class="registrar">
+                    <p>Ya tiene una cuenta? <a href="{{ url_for('login') }}" class="registrar-link">Iniciar Sesion</a></p> 
+
+                </div>
+
+            </Form>
+
+        </div>
+
+    </div>
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>  
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <title>Carmen Yendy De Guevara</title>
+</head>
+<body>
+    
+    <style>
+      body{
+        background: linear-gradient(90deg, grey, white);
+      }
+
+      h2{
+        text-align: center;
+      }
+
+      h3{
+        text-align: center;
+      }
+
+      table{
+        position: absolute;
+        text-align: center;
+      }
+    </style>
+    <h2>Listado de Usuarios en el sistema</h2>
+    
+    <!-- Formulario de búsqueda -->
+
+
+    <hr>
+
+    <h3>Resultados:</h3>
+    <table border="1" class="table table-hover table-striped table-dark">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Clave</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in usuarios %}
+            <tr>
+             <td>{{row.0}}</td>
+             <td>{{row.1}}</td>
+             <td>{{row.2}}</td>
+             <td>{{row.3}}</td>
+             <td>
+              <a href="/editar_usuario/{{row.0}}" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modaledit{{row.0}}"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar</a>
+              <a href="/eliminar_usuario/{{ row.0 }}" onclick="return confirm('Seguro que desea eliminar los datos?')" class="btn btn-danger btn-sm"><img src="static/img/eliminar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Eliminar</a>
+             </td>
+            </tr>
+
+
+        <div id="modaledit{{row.0}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+       
+                    <div class="modal-header">
+                        <h5 class="modal-title text-primary" style="align-content: center;">Editar Datos del Usuario</h5>    
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      
+    
+                    <div class="modal-body">
+                        
+                        <form action="{{ url_for('editar_usuario')}}" method="POST">
+                            <input type="hidden" name="id" value="{{row.0}}">
+                            <div class="form-group">
+                              <label>Nombre de Usuario:</label>
+                              <input value="{{row.1}}" type="text" name="username" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Usuario">
+                            </div>
+    
+                            <div class="form-group">
+                                <label>Clave de Acceso:</label>
+                                <input value="{{row.2}}" type="text" name="password" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Clave">
+                            </div>
+    
+                            <div class="form-group">
+                                <label>Rol de Usuario:</label>
+                                <input value="{{row.3}}" name="rol" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Rol">
+                            </div>
+    
+                            <button type="submit" class="btn btn-success mb-2"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar Datos</button>
+                         
+                          </form>
+    
+    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+
+
+            {% else %}
+            <tr>
+                <td colspan="3">No se encontraron resultados para "{{ query }}"</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

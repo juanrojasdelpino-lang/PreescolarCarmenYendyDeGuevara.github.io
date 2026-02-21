@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Ejemplo de HTML5">
+<meta name="keywords" content="HTML5, CSS3, JavaScript">
+<title>Carmen Yendy De Guevara</title>
+<link rel="stylesheet" href="static/CSS3/estilo_principal.css">
+<link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://bootswatch.com/4/materia/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+<div id="agrupar">
+    <nav id="cabecera" style="background-color: #e3f2fd;">
+          <a class="" href="#">PREESCOLAR "CARMEN YENDY DE GUEVARA"</a>
+          <img src="static/img/logo.png" class="rounded img_mini" alt="Python">
+    </nav>
+
+<style>
+    .cabecera img{
+  width: 100%;
+  width: 150px;
+  margin-left: 100px;
+  text-align: right;
+ }
+ .img_mini{
+  width: 100px !important;
+ }
+
+ .direccion{
+  border-radius: 40%;
+  justify-content: center;
+ }
+
+ .direccion img{
+  width: 615px !important;
+ }
+
+ .plantel{ 
+  justify-content: center;
+ }
+
+ .plantel img{
+  width: 615px !important;
+ }
+</style>
+
+<nav id="menu" class="btn-primary">
+<ul>
+<li id="menu" class="btn btn-danger">
+	<a href="{{ url_for('login') }}">Iniciar Sesion</a>
+</li>
+<li id="menu" class="btn btn-danger">
+	<a href="{{ url_for('acceso_registro') }}">Registrarse</a>
+</li>
+</ul>
+</nav>
+<section id="seccion">
+<article>
+<header>
+<hgroup>
+<h1>HISTORIA INSTITUCIONAL</h1>
+<p>El plantel educativo “Carmen Yendi de Guevara” se encuentra ubicada en Maturín estado Monagas, específicamente en el sector “23 de enero” en la calle 17D a pocos metros de Corpoelec. Este plantel educativo fue fundado el 01 de octubre del año 1974 por disposición del Ministerio de Educación a través de la Zona Educativa del Estado Monagas, previo censo realizado por la Junta de vecinos de la comunidad 23 de Enero. Esta institución se crea con la finalidad de brindar educación a aquellos niños y niñas que cursen estudios de educación inicial.</p>
+<p>En su filosofía, el plantel educativo “Carmen Yendi de Guevara” se centra en brindar una educación inicial de calidad que esté enfocada en el bienestar y desarrollo integral de los niños, buscando formar integralmente a los pequeños. El preescolar se concibe como un espacio donde los pequeños puedan explorar, descubrir, aprender y crecer en un ambiente seguro y estimulante. Se busca fomentar su curiosidad, creatividad, autonomía y valores, sentando las bases para un desarrollo emocional, cognitivo, social y físico equilibrado.</p>
+<p>En cuanto a los campos en los que se enfoca la unidad educativa, se hace especial hincapié en el desarrollo endógeno. Se promueve la exploración del entorno natural, el descubrimiento de conceptos matemáticos básicos, la expresión artística y la comprensión de valores éticos y morales. Además, se busca inculcar habilidades sociales y emocionales, promoviendo el respeto, la colaboración y la empatía entre los niños.</p>
+<p>Este plantel educativo es un espacio social donde se construyen procesos caracterizados por actos de comunicación de la cual forma parte todos los miembros de la institución y de los grupos que conforman la unidad circulante, por lo tanto generan sus propias dinámicas y procesos, formas de comunicación, uso de técnicas, métodos de gestión, que depende de la dirección y del enfoque para la organización de la vida escolar que le impriman los actores en este caso los niños y niñas , personal docente , directivo, administrativo, obreros, padres, representantes y/o responsables que conforman la comunidad educativa.</p>
+</hgroup>
+<nav class="direccion">
+<img src="static/img/direccion.png" class="rounded img_mini" alt="Python"> 
+</nav> 
+<time datetime="2011-12-10" pubdate>publicado 11-08-2025</time>
+</header>
+<footer>
+</footer>
+</article>
+<article>
+<header>
+<hgroup>
+<h1>MISIÓN Y VISIÓN INSTITUCIONAL</h1> 
+<p>Brindar atención educativa integral a la población infantil de cero a seis años, a través de la atención convencional tomando al infante como protagonista de su propio aprendizaje, fortaleciendo sus potencialidades para un desarrollo pleno y armónico, involucrando a la familia y comunidad, para garantizar el derecho a la educación consagrado en nuestra constitución</p>
+<p>Formar ciudadanos y ciudadanas para una sociedad democrática, protagónica, participativa, multiétnica y pluricultural, con valores éticos de justicia, equidad e identidad nacional, capaces de ser creativos, solidarios, cooperativos, corresponsables, críticos y tolerantes, con pertinencia social en armonía con el ambiente y el contexto cultural.</p>
+</hgroup>
+<nav class="plantel">
+<img src="static/img/plantel.png" class="rounded img_mini" alt="Python"> 
+</nav> 
+<time datetime="2011-12-15" pubdate>publicado 15-12-2011
+</time>
+</header>
+Este es el texto de mi segundo mensaje
+<footer>
+</footer>
+</article>
+<article>
+<header>
+<hgroup>
+<h1>DIAGNÓSTICO INSTITUCIONAL</h1>
+<p>El Jardín de Infancia  “Félix Antonio Calderón” está adscrito al Subsistema de Educación Básica nivel de Educación Inicial, del Ministerio del Poder Popular para la Educación. Para este año escolar (2016-2017), actualmente el centro educativo cuenta con: cinco aulas, una biblioteca,  diez baños, una dirección, una cocina.  Atendemos  una matrícula inicial de 203 niños aproximadamente, que corresponden 126 al turno de la mañana y 77 al turno de la tarde.. Cuenta con el siguiente personal: una Directora, un Docente Acompañante Pedagógico, un docente Coordinador del Sistema de Alimentación Escolar,  doce  docentes en Aula, ocho administrativos  (auxiliares), dos secretarias, cuatro ambientalista, dos vigilantes y cinco Madres Cocinera de La Patria.</p>
+<p>El centro educativo, cuenta con un área de terreno de aproximadamente de 1459,60 mts2 y en ella se ubican tres R2 construidos en una superficie de  904 mts2, destinado para las aulas, la cocina, la biblioteca, los baños y el pasillo principal, donde sus características generales son: ventilación artificial, ventanales grande, espacios amplios, puertas de hierro, poca  iluminación artificial, paredes pintadas y limpias. Cada  R2 cuenta con sus sala de baños con divisiones, aunque muchas pocetas están dañadas ( herraje) y los lavamanos con la griferia mala.</p>
+<p>El espacio exterior cuenta con un parque infantil y areas verdes, existen muchos pisos con desniveles, unos escalones de cemento, una camineria con techo (sin culminar)  y en sus alrededores existe una malla de ciclón que nos separa de la escuela primaria.</p>
+<p>En relación con las aulas, están organizadas por cuatro ambientes de aprendizaje: representar e imitar, armar y construir, expresar y crear y experimentar y descubrir, cuentan con mobiliario acorde para el nivel inicial (preescolar), consta de: mesas, sillas, cartelera, pizarra, estantes doble cara, estantes para guardar entre otros, auncuando la mayoría del mobiliario esta deteriorado por el uso que ha tenido durante tanto tiempo, Ademas de los materiales  didácticos que son utilizados en los espacios, sin embargo algunos espacios están muy pobres en cuanto a estos.
+   La mayoría de  las y los estudiantes que atendemos  pertenece  a las comunidades 23 de Enero, Negro Primero y El Paraíso , aun cuando tenemos niñas o niños de otras comunidades, que provienen de  familias de hogares con un nivel socioeconómico medio bajo, desempeñándose en la administración publica, empresas privadas, comerciantes informales, o trabajos eventuales, entre otros,  que le permite lograr el sustento del grupo familiar. Ademas de atender un pequeño grupo de niñas y niños con Necesidades Educativas Especiales.</p>
+<p>Un gran número de nuestros niños y niñas se inclinan por las actividades deportivas y culturales que se realizan dentro de la institución, demostrando su interés por los juegos con sus pares, valoran las diferencias y similitudes de género. El ritmo de aprendizaje esta acorde con sus edades,  algunos demuestran sus propios intereses y potencialidades, dependiendo de la estimulación y  la orientación que reciben  de los docentes y de los adultos en sus hogares.</p>
+</hgroup>
+<time datetime="2011-12-15" pubdate>publicado 15-12-2011
+</time>
+</header>
+Este es el texto de mi segundo mensaje
+<footer>
+</footer>
+</article>
+</section>
+<aside id="columna">
+<blockquote>Mensaje número uno</blockquote>
+<blockquote>Mensaje número dos</blockquote>
+</aside>
+<footer id="pie">
+Derechos Reservados &copy; 2025-26
+</footer>
+</div>
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>  
+</body>
+</html>

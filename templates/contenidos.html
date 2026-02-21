@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="">
+    <link rel="shortcut icon" href="static/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <title>Carmen Yendy De Guevara</title> 
+</head>
+<body>
+
+<nav class="navbar" style="background-color: #a9d7ff;" data-bs-theme="light">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="static/img/logo.png" alt="Bootstrap" width="40" height="54">
+      Administrar Planificacion Academica
+    </a>
+    <a class="btn btn-primary" href="Login.html" role="button"><img src="static/img/cerrar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Cerrar Sesion</a>
+  </div>
+</nav>
+
+<div class="jumbotron">
+  <a class="navbar-brand" href="#">
+    Menu
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <hr class="my-4">
+  <p></p>
+  <a class="btn btn-primary" href="usuarios.html" role="button"><img src="static/img/estudiante1.png" class="crear2" alt="Bootstrap" width="25" height="30">Usuarios</a>
+  <a class="btn btn-primary" href="estudiantes.html" role="button"><img src="static/img/estudiante1.png" class="crear2" alt="Bootstrap" width="25" height="30">Estudiantes</a>
+  <a class="btn btn-primary" href="representantes.html" role="button"><img src="static/img/repre5.png" class="crear2" alt="Bootstrap" width="25" height="30">Representantes</a>
+  <a class="btn btn-primary" href="docentes.html" role="button"><img src="static/img/docente2.png" class="crear2" alt="Bootstrap" width="25" height="30">Docentes</a>
+  <a class="btn btn-primary" href="secciones.html" role="button"><img src="static/img/seccion1.png" class="crear2" alt="Bootstrap" width="25" height="30">Secciones</a>
+  <a class="btn btn-primary" href="actividades.html" role="button"><img src="static/img/pelota1.png" class="crear2" alt="Bootstrap" width="25" height="30">Actividades</a>
+</div>
+
+<div class="jumbotron-2">
+  <a class="navbar-brand" href="#">
+    <img src="static/img/planificacion1.png" class="usuarios1" alt="Bootstrap" width="40" height="54">    
+    Listado de Contenidos Academicos
+
+    <form method="POST" action="/buscar_planificacion">
+      <input type="text" name="query" id="exampleFormControlInput1" placeholder="Escribe tu búsqueda..." value="{{ query }}">
+    </form>
+  </a>
+  <h1 class="display-4"></h1>
+  <p class="lead"></p>
+  <p></p>
+<a class="navbar-brand" href="#">
+
+
+<a class="btn btn-primary" data-toggle="modal" data-target="#myModal"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Crear Planificacion</a>
+
+
+  <a href="/exportarPDF_planificacion" class="btn btn-danger"><img src="static/img/pdf1.png" class="crear2" alt="Bootstrap" width="25" height="30" onclick="return confirm('Desea descargar el reporte PDF de la Planificacion?')">Exportar PDF</a>
+
+  <a href="/exportarExcel_planificacion" class="btn btn-success"><img src="static/img/excel1.png" class="crear2" alt="Bootstrap" width="25" height="30" onclick="return confirm('Desea descargar el reporte Excel de la Planificacion?')">Exportar Excel</a>
+
+
+
+</a>
+
+</div>
+
+
+<style>
+	body{
+		background: linear-gradient(90deg, grey, white);
+	}
+
+    .usuarios1 img{
+        margin: 10px 50px;        
+    }
+
+    .crear2{
+        margin: 0px 0px;         
+    }
+
+    a{
+      position: center;
+      margin: 0px 0px;
+
+    }
+
+    .excel .btn-dander{
+      position: center;
+      margin: 110px 500px;
+
+    }
+
+	.btn{       
+        position: center;
+		margin: 10px 0px;
+	}
+
+    .btn-primary{
+        margin: 10px 0px;
+    }
+
+	.jumbotron{
+    width: 230px;
+    height: 650px;
+    background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+		margin: 10px 10px;
+	}
+
+	.jumbotron-2{
+    width: 1000px;
+    height: 650px;
+		background: #e9f6ff;
+		position: absolute;
+		border-radius: 20px;
+		text-align: center;
+    margin: 10px 250px;
+	}
+
+
+
+	table{
+    position: absolute;
+    text-align: center;
+    margin: 255px 110px;
+	}
+</style>
+
+
+
+
+<div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-8">
+
+
+
+
+
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+   
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary" style="align-content: center;">Crear Planificacion Academica</h5>    
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  
+
+                <div class="modal-body">
+                    
+                    <form action="/crear_planificacion" method="POST">
+                        <div class="form-group">
+                          <label>Responsable:</label>
+                          <input type="text" name="responsable" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Responsable">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Area:</label>
+                            <input type="text" name="area" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Area">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Componente:</label>
+                            <input name="componente" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Componente">
+                        </div>
+
+                        <div class="form-group">
+                          <label>Enfasis:</label>
+                          <input type="text" name="enfasis" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Enfasis">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Objetivo:</label>
+                            <input type="text" name="objetivo" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Objetivo">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Aprendizaje:</label>
+                            <input name="aprendizaje" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Aprendizaje">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mb-2"><img src="static/img/crear2.png" class="crear2" alt="Bootstrap" width="25" height="30">Agregar Datos</button>
+                     
+                      </form>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+<table border="1" class="table table-hover table-striped table-dark">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Responsable</th>
+            <th scope="col">Area</th>
+            <th scope="col">Componente</th>
+            <th scope="col">Enfasis</th>
+            <th scope="col">Objetivo</th>
+            <th scope="col">Aprendizaje</th>
+            <th scope="col">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>1</td>
+        <td>tttt</td>
+        <td>tttt</td>
+        <td>tttt</td>
+        <td>tttt</td>
+        <td>tttt</td>
+        <td>tttt</td>
+        <td>
+            <a href="/editar_planificacion/{{row.0}}" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modaledit{{row.0}}"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar</a>
+            <a href="/eliminar_planificacion/{{ row.0 }}" onclick="return confirm('Seguro que desea eliminar los datos?')" class="btn btn-danger btn-sm"><img src="static/img/eliminar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Eliminar</a>
+
+        </td>
+    </tr>
+
+        <div id="modaledit{{row.0}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+       
+                    <div class="modal-header">
+                        <h5 class="modal-title text-primary" style="align-content: center;">Editar Datos de la Planificacion</h5>    
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      
+    
+                    <div class="modal-body">
+                        
+                        <form action="{{ url_for('editar_planificacion')}}" method="POST">
+                            <input type="hidden" name="id" value="{{row.0}}">
+                        <div class="form-group">
+                          <label>Responsable:</label>
+                          <input value="{{row.1}}" type="text" name="responsable" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Responsable">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Area:</label>
+                            <input value="{{row.2}}" type="text" name="area" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Area">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Componente:</label>
+                            <input value="{{row.3}}" name="componente" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Componente">
+                        </div>
+
+                        <div class="form-group">
+                          <label>Enfasis:</label>
+                          <input value="{{row.4}}" type="text" name="enfasis" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Enfasis">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Objetivo:</label>
+                            <input value="{{row.5}}" type="text" name="objetivo" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Objetivo">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Aprendizaje:</label>
+                            <input value="{{row.6}}" name="aprendizaje" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese Aprendizaje">
+                        </div>
+
+    
+                        <button type="submit" class="btn btn-success mb-2"><img src="static/img/editar1.png" class="crear2" alt="Bootstrap" width="25" height="30">Editar Datos</button>
+                         
+                          </form>
+    
+    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+
+    </tbody>
+
+</table>
+            </div>
+            <div class="col-sm-2"></div>
+
+        </div>
+    </div>
+
+
+    <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>    
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>   
+
+</body>
+</html>
